@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ваше Передбачення</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            
+            /* 3. Фон bg.png плиткою */
+            background-image: url('bg.png');
+            background-repeat: repeat;
+            background-position: top left;
+            
+            font-family: Arial, sans-serif;
+            overflow: hidden; /* Щоб не було скролу, якщо картинка велика */
+        }
+
+        img {
+            max-width: 90%;
+            max-height: 90vh;
+            display: block;
+            opacity: 0; /* Приховано для старту анімації */
+        }
+
+        /* 2. Анімація плавної появи */
+        .fade-in {
+            animation: fadeIn 1.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <img id="randomImage" src="" alt="Завантаження...">
+
+    <script>
+        // 4. Масив файлів прописаний вручну
+        const images = [
+            '1.png', '2.png', '3.png', '4.png', '5.png', '6.png', '7.png', '8.png', '9.png', '10.png',
+            '11.png', '12.png', '13.png', '14.png', '15.png', '16.png', '17.png', '18.png', '19.png', '20.png',
+            '21.png', '22.png', '23.png', '24.png', '25.png', '26.png', '27.png', '28.png', '29.png', '30.png',
+            '31.png', '32.png', '33.png', '34.png', '35.png', '36.png', '37.png', '38.png', '39.png', '40.png'
+        ];
+
+        let lastIndex = -1; // Зберігаємо індекс останньої картинки
+
+        function showRandomImage() {
+            let randomIndex;
+
+            // 1. Захист від повтору тієї самої картинки поспіль
+            if (images.length > 1) {
+                do {
+                    randomIndex = Math.floor(Math.random() * images.length);
+                } while (randomIndex === lastIndex);
+            } else {
+                randomIndex = 0;
+            }
+
+            lastIndex = randomIndex;
+            
+            const imgElement = document.getElementById('randomImage');
+            
+            // Встановлюємо шлях до картинки
+            imgElement.src = images[randomIndex];
+
+            // Скидання та запуск анімації
+            imgElement.classList.remove('fade-in');
+            void imgElement.offsetWidth; // Хак для перезапуску CSS анімації
+            imgElement.classList.add('fade-in');
+        }
+
+        window.onload = showRandomImage;
+    </script>
+
+</body>
+</html>
